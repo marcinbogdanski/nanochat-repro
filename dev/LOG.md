@@ -1,5 +1,40 @@
 # Assorted Development Notes
 
+## 2026.10.01 - Training CUDA Graphs, no backward overlap
+
+Implemented opt-in `scripts.base_train --cuda-graphs`, capturing the existing
+compiled forward/backward microbatch. Gradient accumulation replays that graph;
+optimizers, communication, LR/momentum/weight-decay schedules, data loading,
+evaluation and checkpoints remain outside capture. Training weight precision
+is unchanged. Work is on branch `training-cuda-graphs`, based on `7559541`.
+
+Fresh d20 runs on 4x3090 at 1500 MHz, BF16/FA2, sequence 2048, device batch 8,
+GA16, 1,048,576 tokens/step. Each mode ran 20 steps, measuring steps 4-19;
+reported step time is the median of the slowest rank per step.
+
+| Configuration | Step time | Tokens/s | Step-time reduction |
+| --- | ---: | ---: | ---: |
+| Unmodified default (`7559541`) | 16.003 s | 65,523 | baseline |
+| CUDA Graph forward/backward (`e3cce6c`) | 15.983 s | 65,605 | 0.12% |
+| Unmodified backward overlap (`7559541`) | 15.514 s | 67,587 | 3.05% |
+
+Graphs did not clear the agreed >2% improvement gate, so integration with
+backward overlap was not pursued. The small observed difference is not a
+useful d20 speedup. Capturing optimizer/communication work was not evaluated.
+
+Two correctness fixes were needed: detach distributed AdamW's optimizer-only
+parameter slices (otherwise they retain autograd state on the setup stream),
+and protect the dataloader's reused pinned host buffer with a copy-completion
+event (fast replay otherwise allows overwriting an in-flight batch transfer).
+Small-model accumulation/update tests and real-data d4 two-GPU evaluation,
+checkpoint and resume comparisons passed.
+
+Graph-private allocations remain reserved between replays. The lower allocated
+peak reported during graph replay did not indicate a large VRAM reduction;
+reserved-memory reporting was added to avoid that misleading interpretation.
+See [implementation and reproduction notes](TRAINING_GRAPHS.md) and
+[per-step results](results/training_graphs_d20_20261001.json).
+
 ## 2026.09.28 - SFT Identity Infusion
 
 The objective is: when the model is asked "Who are you?" to answer "I'm Tigger Chat, ...".
