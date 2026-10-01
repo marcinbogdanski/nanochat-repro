@@ -18,6 +18,7 @@ from nanorepro.checkpoint import save_checkpoint, load_checkpoint, create_model,
 from nanorepro.fp8 import LinearFP8
 from nanorepro.common import get_base_path, ddp_init, collect_provenance, wandb_init, FileLogger
 from nanorepro.nsight_trace import is_trace_enabled, record_event  # registers custom ops for profiling
+from nanorepro.training_graph import TrainingGraph
 BASE_DIR = get_base_path()
 
 @torch.inference_mode()
@@ -104,6 +105,7 @@ def main():
     # default: backward overlap disabled, all transformer layers form a single compiled region, all muon params of particular shape form single communication bucket
     # enable --backward-overlap and both layers-per-compiled-region and muon-params-per-bucket will set to sensible defaults (1 and world_size respectively)
     parser.add_argument('--backward-overlap', action='store_true', help='Overlap distributed optimizer comms with backward pass. When enabling, use --layers-per-compiled-region to control compiled regions split.')
+    parser.add_argument('--cuda-graphs', action='store_true', help='Capture fixed-shape forward/backward microbatches; optimizers and schedules stay outside capture.')
     parser.add_argument('--layers-per-compiled-region', type=int, default=None, help='Number of layers per compiled region. Affects last grad_accum only. Valid values: -1 (all transformer layers) or positive int (default -1 if backward overlap disabled, 1 otherwise)')
     parser.add_argument('--muon-params-per-bucket', type=int, default=None, help='Number of Muon optimizer parameters per communication bucket. Valid values: -1 (one bucket per param shape) or positive value divisible by world_size. (defaults: -1 if backward overlap disabled, world_size otherwise).')
     args = parser.parse_args()
@@ -135,6 +137,11 @@ def main():
 
     # Compute setup and helpers
     enable_fp8 = (args.fp8 == "true" or (args.fp8 == "auto" and torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 9))
+    if args.cuda_graphs:
+        if not device.startswith('cuda') or args.deterministic or args.moe or args.log_metrics or enable_fp8 or args.backward_overlap:
+            parser.error('--cuda-graphs currently requires CUDA, dense BF16/FP32 training, compilation, and no metrics or backward overlap')
+        # Keep manual capture independent of any compiler-owned graph replay.
+        torch._inductor.config.triton.cudagraphs = False
     synchronize = lambda: torch.cuda.synchronize() if device.startswith("cuda") else None
     compute_dtype = {'fp32': torch.float32, 'bf16': torch.bfloat16}[args.compute_dtype]
     wandb_logger = wandb_init("nanochat", args.run if args.wandb else None, user_config, ddp_master)
@@ -428,6 +435,19 @@ def main():
         step, total_time, smooth_tloss, bpb, min_val_bpb = 0, 0.0, 0.0, float('inf'), float('inf')
         x, y = train_loader.get_batch_bos()
 
+    # Capture only after restoring checkpoint state. Capture warms forward/backward
+    # without optimizer updates or advancing the dataloader, then clears gradients.
+    training_graph = None
+    batch_transfer_done = None
+    if args.cuda_graphs:
+        model.train()
+        capture_start = time.perf_counter()
+        training_graph = TrainingGraph(model, x, y, grad_accum)
+        synchronize()
+        print0(f"Training graph ready in {time.perf_counter() - capture_start:.2f}s")
+        batch_transfer_done = torch.cuda.Event()
+        batch_transfer_done.record()
+
     # Training Loop
     do_gc = True
     start_step = step
@@ -494,22 +514,33 @@ def main():
         ts = time.time()
         loss_accum = 0.0
         for opt in [adamw_optim, muon_optim]:
-            opt.zero_grad()
+            opt.zero_grad(set_to_none=training_graph is None)
         fwd_metrics = []  # nested list: n_grad_accum, dict(...)
         for ga_idx in range(grad_accum):
-            record_event(f"forward_ga{ga_idx}.begin")
-            split_compiled_regions = args.backward_overlap and ddp_world_size > 1 and ga_idx == grad_accum - 1
-            _, loss, metrics = model(x, y, return_logits=False, use_compiled_if_available=True, split_compiled_regions=split_compiled_regions)
-            record_event(f"forward_ga{ga_idx}.end")
-            fwd_metrics.append(metrics)  # may be None if metrics not enabled
-            loss = loss / grad_accum
-            loss_accum += loss.detach()
-            if ga_idx == grad_accum - 1:
-                backward_scheduler.backward_overlap_begin()  # no-op if backward overlap is disabled
-            record_event(f"backward_ga{ga_idx}.begin")
-            loss.backward()
-            record_event(f"backward_ga{ga_idx}.end")
+            if training_graph is not None:
+                record_event(f"graph_ga{ga_idx}.begin")
+                loss_accum += training_graph.replay(x, y)
+                record_event(f"graph_ga{ga_idx}.end")
+            else:
+                record_event(f"forward_ga{ga_idx}.begin")
+                split_compiled_regions = args.backward_overlap and ddp_world_size > 1 and ga_idx == grad_accum - 1
+                _, loss, metrics = model(x, y, return_logits=False, use_compiled_if_available=True, split_compiled_regions=split_compiled_regions)
+                record_event(f"forward_ga{ga_idx}.end")
+                fwd_metrics.append(metrics)  # may be None if metrics not enabled
+                loss = loss / grad_accum
+                loss_accum += loss.detach()
+                if ga_idx == grad_accum - 1:
+                    backward_scheduler.backward_overlap_begin()  # no-op if backward overlap is disabled
+                record_event(f"backward_ga{ga_idx}.begin")
+                loss.backward()
+                record_event(f"backward_ga{ga_idx}.end")
+            if batch_transfer_done is not None:
+                # The loader reuses pinned host storage. Fast replay can enqueue
+                # another fetch before the previous async H2D copy consumed it.
+                batch_transfer_done.synchronize()
             x, y = train_loader.get_batch_bos()
+            if batch_transfer_done is not None:
+                batch_transfer_done.record()
         backward_scheduler.backward_overlap_end()  # no-op if backward overlap is disabled
 
         # LR Scheduler
