@@ -173,7 +173,10 @@ class DistAdamW(torch.optim.Optimizer):
                     grad_slice = torch.empty_like(param[:slice_width])     # .grad is None here, but param has same shape
                     slice_start = rank * slice_width
                     slice_end = slice_start + slice_width
-                    param_slice = param[slice_start:slice_end]
+                    # Optimizer storage only: keeping a differentiable slice
+                    # alive pins its AccumulateGrad node to the setup stream,
+                    # which conflicts with backward capture on a side stream.
+                    param_slice = param.detach()[slice_start:slice_end]
                 shape_str = "x".join(map(str, param.shape))
                 param_name = f"adamw_g{group_idx}_p{param_idx}_{shape_str}"   # g=group, p=param
                 self.param_buffers.append({

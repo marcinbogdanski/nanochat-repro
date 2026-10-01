@@ -4,6 +4,7 @@
 """
 import copy
 import unittest
+from unittest.mock import patch
 import torch
 from nanorepro.checkpoint import create_model
 from nanorepro.gpt import GPTConfig
@@ -51,6 +52,20 @@ def step(model, opts, batches, graph, step_idx):
 
 @unittest.skipUnless(torch.cuda.is_available(), "CUDA required")
 class TrainingGraphTests(unittest.TestCase):
+    def test_distributed_adamw_views_allow_backward_capture(self):
+        from nanorepro.adamw import DistAdamW
+        torch._dynamo.reset()
+        model, opts = setup(torch.float32, False)
+        # Construction needs rank metadata; no collectives run in this test.
+        with patch('torch.distributed.get_rank', return_value=0), patch('torch.distributed.get_world_size', return_value=2):
+            optimizer = DistAdamW(opts[0].param_groups)
+        for buffers in optimizer.param_buffers:
+            self.assertIsNone(buffers['param_slice'].grad_fn)
+        x = torch.randint(256, (2, 64), device='cuda')
+        graph = TrainingGraph(model, x, x, 1)
+        self.assertTrue(torch.isfinite(graph.replay(x, x)))
+        torch._dynamo.reset()
+
     def test_accumulation_updates_and_resume(self):
         torch.set_num_threads(2)
         cases = [(torch.float32, False)]
