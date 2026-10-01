@@ -573,6 +573,9 @@ def main():
         if is_trace_enabled() and step == nsight_capture_step:
             torch.cuda.profiler.stop()
         max_mem = torch.cuda.max_memory_allocated() / (1024 ** 3) if device.startswith("cuda") else 0.0
+        # Graph-private pools retain temporary buffers even when no live Python
+        # tensor accounts for them in memory_allocated(). Report both measures.
+        max_reserved_mem = torch.cuda.max_memory_reserved() / (1024 ** 3) if device.startswith("cuda") else 0.0
         dt = (time.time() - ts)
         total_time += dt
 
@@ -589,7 +592,7 @@ def main():
         print0(f"Step {step}/{max_steps} ({pct:.2f}%) | "
                 f"loss {debiased_smooth_tloss:.16f} {loss_accum.item():.4f} | "
                 f"lrm {lrm:.3f} | dt {dt*1e3:.2f}ms | tps {tps:,} | "
-                f"mem {max_mem:.3f} GB | shard {train_loader.shard_idx} | "
+                f"mem {max_mem:.3f} GB | reserved {max_reserved_mem:.3f} GB | shard {train_loader.shard_idx} | "
                 f"time {total_time_str} | eta {eta_str}")
         if step % args.log_wandb_every == 0:
             wandb_logger.log({
@@ -613,6 +616,7 @@ def main():
                 'other/dt': dt,
                 'other/tps': tps,
                 'other/max_mem': max_mem,
+                'other/max_reserved_mem': max_reserved_mem,
                 'other/shard_idx': train_loader.shard_idx,
                 'other/total_flops': total_flops,
                 'other/total_time': total_time,

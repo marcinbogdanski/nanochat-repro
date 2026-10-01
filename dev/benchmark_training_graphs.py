@@ -26,6 +26,8 @@ def summarize(run_path, warmup, world_size):
                 median_step_s=statistics.median(times), mean_step_s=statistics.mean(times),
                 min_step_s=min(times), max_step_s=max(times),
                 peak_allocated_GiB=max(r['other/max_mem'] for rank in ranks for r in rank.values()),
+                peak_reserved_GiB=max((r['other/max_reserved_mem'] for rank in ranks for r in rank.values()
+                                       if 'other/max_reserved_mem' in r), default=None),
                 final_loss=ranks[0][steps[-1]]['train/train_loss'])
 
 
