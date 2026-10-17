@@ -29,6 +29,7 @@ def test_stream_responses_sse_chunks(tokenizer, convo_renderer, generated_text, 
         tokenizer=tokenizer,
         convo_renderer=convo_renderer,
         lock=nullcontext(),
+        unload_after_response=False,
         engine=SimpleNamespace(generate_stream=generate_stream)
     )
 

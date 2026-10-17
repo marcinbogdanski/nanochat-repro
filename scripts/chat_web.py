@@ -13,6 +13,7 @@ os.environ["PYTORCH_ALLOC_CONF"] = "expandable_segments:True"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"  # for older PyTorch
 os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"  # disable gpt.py kernels progress bars
 import time
+import gc
 import json
 import uuid
 import pickle
@@ -22,15 +23,17 @@ import argparse
 import threading
 from pathlib import Path
 from datetime import datetime, timezone
-from contextlib import asynccontextmanager, closing
+from contextlib import asynccontextmanager, contextmanager, closing
 import torch
 import uvicorn
 from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
+from starlette.concurrency import run_in_threadpool
 from nanorepro.common import get_base_path, UTF8Buffer
-from nanorepro.checkpoint import load_model
+from nanorepro.checkpoint import load_model, get_latest_checkpoint_step
+from nanorepro.gpt import GPTConfig, GPTModel
 from nanorepro.engine import Engine
 from nanorepro.inference import prepare_inference, resolve_inference_device
 from nanorepro.calculator import CalculatorAndCounter
@@ -75,6 +78,7 @@ parser.add_argument('--compile-decode', action='store_true', help='Compile fixed
 parser.add_argument('--cuda-graphs', action='store_true', help='Replay CUDA graphs for single-sequence decoding (falls back to eager for unsupported requests).')
 parser.add_argument('--no-fa', action='store_true', help="Disable Flash Attention, for reproducibility.")
 # Server
+parser.add_argument('--unload-after-response', action='store_true', help='Load the model on demand and release it after each response, including interrupted streams.')
 parser.add_argument('--host', type=str, default="127.0.0.1", help="Host for the web server (default: '127.0.0.1').")
 parser.add_argument('--port', type=int, default=8000, help="Port for the web server (default: 8000).")
 args = parser.parse_args()
@@ -124,54 +128,95 @@ class ResponsesRequest(BaseModel):
     max_output_tokens: int | None = Field(default=None, ge=1, le=4096)  # None means use args.max_tokens, max is to limit abuse
     seed: int | None = Field(default=None, ge=0, le=2**64-1)            # None means use args.seed (which by default is also None, meaning random seed every request)
 
+def ensure_model_loaded(state):
+    """Called only while holding state.lock."""
+    if state.engine is not None:
+        return
+    start = time.perf_counter()
+    logger.info("Loading model run=%s device=%s dtype=%s", args.run, state.device, args.compute_dtype)
+    model, _ = load_model(
+        checkpoints_path=state.checkpoints_path,
+        compute_dtype=state.compute_dtype,
+        enable_fa=state.device == "cuda" and not args.no_fa,
+        fp8_training=False,
+        enable_metrics=False,
+        device=state.device,
+        step=state.checkpoint_step)
+    prepare_inference(model)
+    state.engine = Engine(model, stop_tokens=state.stop_tokens,
+                          tool_handler=CalculatorAndCounter(state.tokenizer),
+                          cuda_graphs=args.cuda_graphs, compile_decode=args.compile_decode)
+    state.model = model
+    logger.info("Model loaded run=%s device=%s dtype=%s load_s=%.2f",
+                args.run, state.device, args.compute_dtype, time.perf_counter() - start)
+
+
+def unload_model(state):
+    """Drop every server-owned model reference, then release unused device memory."""
+    if state.engine is None and state.model is None:
+        return
+    state.engine = None
+    state.model = None
+    gc.collect()
+    if state.device == "mps":
+        torch.mps.synchronize()
+        torch.mps.empty_cache()
+    elif state.device == "cuda":
+        torch.cuda.synchronize()
+        torch.cuda.empty_cache()
+    logger.info("Model unloaded run=%s device=%s", args.run, state.device)
+
+
+@contextmanager
+def model_session(state):
+    # Hold the same lock through loading, generation, and unloading so another
+    # request can never observe or use a model that is being released.
+    with state.lock:
+        try:
+            ensure_model_loaded(state)
+            yield
+        finally:
+            if state.unload_after_response:
+                unload_model(state)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Lifespan context manager for the FastAPI app
-
-    Initializes model, tokenizer, and other resources before the app starts serving requests.
-    Currently there is no cleanup needed, as model etc will get released automatically.
-    """
-    # Compute setup and helpers
-    device = resolve_inference_device(args.device)
-    compute_dtype = {'fp32': torch.float32, 'bf16': torch.bfloat16, 'fp16': torch.float16}[args.compute_dtype]
-
-    # Tokenizer
-    tok_base_path = os.path.join(BASE_DIR, "tokenizer")
-    tokenizer_path = os.path.join(tok_base_path, "tokenizer.pkl")
-    tokenizer = pickle.load(open(tokenizer_path, "rb"))
-
-    # Model Setup
-    checkpoints_path = os.path.join(BASE_DIR, "runs_sft", args.run)
-    logger.info("Loading model run=%s device=%s dtype=%s", args.run, device, args.compute_dtype)
-    model, _ = load_model(
-        checkpoints_path=checkpoints_path,
-        compute_dtype=compute_dtype,
-        enable_fa=device == "cuda" and not args.no_fa,
-        fp8_training=False,    # doesn't matter, inference doesn't use FP8
-        enable_metrics=False,  # doesn't matter for inference
-        device=device,
-        step=None)
-    prepare_inference(model)
-    logger.debug("Model configuration: %s", model.config.to_dict())
-
-    # Generate Test Samples
-    convo_renderer = ConversationRenderer(tokenizer)
-    stop_tokens = [convo_renderer.assistant_end_token, convo_renderer.bos_token]  # stop generation if either token is generated
-    calculator = CalculatorAndCounter(tokenizer)
-    engine = Engine(model, stop_tokens=stop_tokens, tool_handler=calculator, cuda_graphs=args.cuda_graphs,
-                    compile_decode=args.compile_decode)
-
-    app.state.lock = threading.Lock()  # need to synchronize across FastAPI request workers
-    app.state.tokenizer = tokenizer
-    app.state.model = model
-    app.state.convo_renderer = convo_renderer
-    app.state.engine = engine
-    logger.info("Model loaded run=%s device=%s dtype=%s", args.run, device, args.compute_dtype)
-
-    yield  # App serves requests during that time
-
-    # Cleanup resources here
-    # nothing to destroy, model will be cleaned up automatically
+    state = app.state
+    state.lock = threading.Lock()
+    state.device = resolve_inference_device(args.device)
+    state.compute_dtype = {'fp32': torch.float32, 'bf16': torch.bfloat16, 'fp16': torch.float16}[args.compute_dtype]
+    state.unload_after_response = args.unload_after_response
+    state.model = None
+    state.engine = None
+    with open(os.path.join(BASE_DIR, "tokenizer", "tokenizer.pkl"), "rb") as f:
+        state.tokenizer = pickle.load(f)
+    state.convo_renderer = ConversationRenderer(state.tokenizer)
+    state.stop_tokens = [state.convo_renderer.assistant_end_token, state.convo_renderer.bos_token]
+    state.checkpoints_path = os.path.join(BASE_DIR, "runs_sft", args.run)
+    state.checkpoint_step = get_latest_checkpoint_step(state.checkpoints_path)
+    with open(os.path.join(state.checkpoints_path, f"meta_{state.checkpoint_step:06d}.json")) as f:
+        metadata = json.load(f)
+    # Inspect the architecture without allocating weights. Invalid requests can
+    # then be rejected before loading the checkpoint, using the real RoPE limit.
+    with torch.device("meta"):
+        capacity_model = GPTModel(GPTConfig(**metadata["model_config"]),
+                                  compute_dtype=state.compute_dtype, enable_fa=False,
+                                  fp8_training=False, enable_metrics=False)
+    state.max_position_embeddings = capacity_model.max_position_embeddings()
+    del capacity_model
+    if not state.unload_after_response:
+        with state.lock:
+            ensure_model_loaded(state)
+    else:
+        logger.info("Model will load on demand and unload after each response")
+    try:
+        yield
+    finally:
+        def cleanup():
+            with state.lock:
+                unload_model(state)
+        await run_in_threadpool(cleanup)
 
 
 app = FastAPI(lifespan=lifespan)
@@ -211,7 +256,7 @@ class ChatStreamingResponse(StreamingResponse):
         try:
             await super().__call__(scope, receive, send)
         finally:
-            self.sse_chunks_generator.close()
+            await run_in_threadpool(self.sse_chunks_generator.close)
 
 def stream_completions_sse_chunks(state, conversation_tokens, completion_id, created_at, model_name, temperature, top_k, max_tokens, seed):
     """Generator that yields Server-Sent Events (SSE) chunks for streaming chat completions."""
@@ -238,7 +283,7 @@ def stream_completions_sse_chunks(state, conversation_tokens, completion_id, cre
         utf8_buffer = UTF8Buffer()
         # state.lock - synchronizes across FastAPI request workers
         # closing() ensures the generator is properly and promptly closed when exiting the context
-        with state.lock, closing(state.engine.generate_stream(
+        with model_session(state), closing(state.engine.generate_stream(
             conversation_tokens,
             max_new_tokens=max_tokens,
             num_samples=1,
@@ -250,7 +295,7 @@ def stream_completions_sse_chunks(state, conversation_tokens, completion_id, cre
                 num_generated_tokens += 1
                 generated_token = token_column[0]    # num_samples=1, so index 0 is our generated token
                 stop_reason = finish_reasons[0]
-                if generated_token not in state.engine.stop_tokens:  # if stop_reason is 'length', the last token is a valid part of text
+                if generated_token not in state.stop_tokens:  # if stop_reason is 'length', the last token is a valid part of text
                     token_bytes = state.tokenizer.decode_single_token_bytes(generated_token)
                     text_chunk = utf8_buffer.decode(token_bytes)
                     if text_chunk:
@@ -311,7 +356,7 @@ def chat_completions(body: ChatRequest, request: Request):
     conversation_tokens.append(state.convo_renderer.assistant_start_token)
 
     # Check capacity of position embeddings
-    if len(conversation_tokens) + max_tokens > state.model.max_position_embeddings():
+    if len(conversation_tokens) + max_tokens > state.max_position_embeddings:
         raise HTTPException(status_code=400, detail="Prompt length plus max_tokens exceeds maximum position embeddings")
 
     created_at = int(time.time())
@@ -326,7 +371,7 @@ def chat_completions(body: ChatRequest, request: Request):
 
         # Run the model
         start_time = time.perf_counter()
-        with state.lock:  # synchronize across FastAPI request workers
+        with model_session(state):
             new_token_rows, finish_reasons = state.engine.generate_batch(
                 conversation_tokens,
                 max_new_tokens=max_tokens,
@@ -338,7 +383,7 @@ def chat_completions(body: ChatRequest, request: Request):
         # Decode the generated tokens into a string
         generated_tokens = new_token_rows[0]    # num_samples=1, so index 0 is our generated token sequence
         stop_reason = finish_reasons[0]
-        if generated_tokens[-1] in state.engine.stop_tokens:
+        if generated_tokens[-1] in state.stop_tokens:
             generated_tokens = generated_tokens[:-1]  # remove terminal token if present
         assistant_response = state.tokenizer.decode(generated_tokens)
         logger.info(
@@ -468,7 +513,7 @@ def stream_responses_sse_chunks(state, conversation_tokens, response_id, created
         decoder.feed(state.convo_renderer.assistant_start_token)
         # state.lock - synchronizes across FastAPI request workers
         # closing() ensures the generator is properly and promptly closed when exiting the context
-        with state.lock, closing(state.engine.generate_stream(
+        with model_session(state), closing(state.engine.generate_stream(
             conversation_tokens,
             max_new_tokens=max_tokens,
             num_samples=1,
@@ -787,7 +832,7 @@ def responses(body: ResponsesRequest, request: Request):
     conversation_tokens.append(state.convo_renderer.assistant_start_token)
 
     # Check capacity of position embeddings
-    if len(conversation_tokens) + max_tokens > state.model.max_position_embeddings():
+    if len(conversation_tokens) + max_tokens > state.max_position_embeddings:
         raise HTTPException(status_code=400, detail="Prompt length plus max_tokens exceeds maximum position embeddings")
 
     created_at = int(time.time())
@@ -802,7 +847,7 @@ def responses(body: ResponsesRequest, request: Request):
 
         # Run the model
         start_time = time.perf_counter()
-        with state.lock:  # synchronize across FastAPI request workers
+        with model_session(state):
             new_token_rows, finish_reasons = state.engine.generate_batch(
                 conversation_tokens,
                 max_new_tokens=max_tokens,

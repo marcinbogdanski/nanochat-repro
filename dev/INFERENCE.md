@@ -194,3 +194,40 @@ with a 1024-token prompt and 128 timed decode steps. Median first-token time was
 checkpoint check found bitwise-identical logits across CPU/GPU position counters
 and repeated runs for one 1024-token prefill plus 32 identical decode inputs.
 These checks establish repeatability, not an evaluation of model quality.
+
+### Release the model between web requests
+
+For occasional use, start the server with:
+
+```bash
+uv run python -m scripts.chat_web --run=d24 --device=mps --unload-after-response
+```
+
+Startup loads only the tokenizer and checkpoint metadata. Opening the UI,
+listing models, and health checks do not load model weights. Each valid
+generation request loads the model, prepares the same optimized inference
+path, then releases the model and unused device cache after generation.
+Streaming disconnects also release the model. Loading, generation, and
+unloading share one lock; simultaneous requests are served serially.
+
+Each request pays checkpoint loading and kernel warmup costs before its first
+text token. The checkpoint step is selected at server startup and reused for
+subsequent loads. On MPS, macOS may take a few seconds to reflect the released
+memory; the Python runtime and tokenizer remain resident. This mode unloads
+immediately after each response, with no idle timeout. Omit the flag to keep
+the original behavior of loading at startup and keeping the model resident.
+
+On the same M4 Air with d24 step 478 (2026-10-17), the web process used about
+274 MB at startup, 9.8 GB while generating, and 716–737 MB after unloading,
+measured with macOS `vmmap` after a three-second settling period. Six requests,
+including a disconnected stream, each loaded and unloaded successfully.
+"Tell me about yourself" produced the same 252-token reply as resident mode;
+first text arrived after 1.96 seconds with the checkpoint already in the OS
+file cache. A cold disk read can take longer.
+
+Lifecycle tests (require the tokenizer, but no model weights or GPU):
+
+```bash
+uv run python -m dev.tests.test_chat_model_lifecycle
+uv run python -m dev.tests.test_responses_stream
+```
