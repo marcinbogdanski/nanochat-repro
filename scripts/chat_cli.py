@@ -9,6 +9,7 @@ import torch
 from nanorepro.checkpoint import load_model
 from nanorepro.common import get_base_path, UTF8Buffer
 from nanorepro.engine import Engine
+from nanorepro.inference import prepare_inference, resolve_inference_device
 from nanorepro.calculator import CalculatorAndCounter
 BASE_DIR = get_base_path()
 
@@ -25,12 +26,13 @@ def main():
     parser.add_argument('--temperature', type=float, default=0.6, help='Control randomness, lower values favor top-scoring tokens, higher for more random generation (0.0 is greedy; default: 0.6)')
     parser.add_argument('--top-k', type=int, default=50, help='Restricts sampling to the top K highest-scoring tokens (1 is greedy; default: 50)')
     # Compute
+    parser.add_argument('--device', choices=['auto', 'cuda', 'mps', 'cpu'], default='auto', help='Inference device (auto: CUDA, MPS, then CPU).')
     parser.add_argument('--compute-dtype', type=str, default='bf16', help="Data type for computation, supported: 'bf16', 'fp32').")
     parser.add_argument('--no-fa', action='store_true', help="Disable Flash Attention, for reproducibility.")    
     args = parser.parse_args()
 
     # Compute setup and helpers
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = resolve_inference_device(args.device)
     compute_dtype = {'fp32': torch.float32, 'bf16': torch.bfloat16}[args.compute_dtype]
 
     # Tokenizer
@@ -43,11 +45,12 @@ def main():
     model, _ = load_model(
         checkpoints_path=checkpoints_path,
         compute_dtype=compute_dtype,
-        enable_fa=not args.no_fa,
+        enable_fa=device == "cuda" and not args.no_fa,
         fp8_training=False,    # doesn't matter, inference doesn't use FP8
         enable_metrics=False,  # doesn't matter for inference
         device=device,
         step=None)
+    prepare_inference(model)
     if not args.prompt:
         print("Model configuration:")
         for k, v in model.config.to_dict().items():

@@ -155,3 +155,42 @@ They cover cache/window correctness, graph reuse and growth, cancellation,
 fallback, tool tokens, retained logits, FlashAttention mutations, compiled
 decode, FP16 overflow prevention, and an ordinary training forward/backward.
 GPU-specific tests skip on CPU; FlashAttention tests require Ampere or newer.
+
+## Apple MPS inference
+
+Both chat entry points accept `--device=auto|cuda|mps|cpu`; auto selects CUDA,
+then MPS, then CPU. CPU and MPS use SDPA without importing CUDA Flash Attention
+kernels. The CLI also applies the existing BF16 inference preparation.
+
+```bash
+uv run python -m scripts.chat_web --run=d24 --device=mps
+uv run python -m scripts.chat_cli --run=d24 --device=mps -p "Who are you?"
+uv run python -m dev.benchmark_decode --run=d24 --device=mps
+uv run python -m unittest dev.tests.test_inference dev.tests.test_inference_mps
+```
+
+Eager MPS caches keep their sequence-length counter on CPU to avoid a GPU
+synchronization in every attention layer. K/V tensors remain on MPS. CUDA and
+static caches retain device-resident positions. CUDA Graphs and compiled decode
+remain CUDA-only; requesting those flags on MPS falls back to eager inference.
+
+During MPS inference, FP16/BF16 SDPA inputs are converted to FP32 and the result
+is converted back to the original dtype. This works around inconsistent
+reduced-precision decode attention observed with PyTorch 2.9.1 on macOS 26.6.2.
+Linear weights and the KV cache still use the requested compute dtype. The
+workaround is intentionally limited to MPS with gradients disabled; CUDA, CPU,
+and gradient-enabled training keep their existing attention path. Revalidate
+before removing the workaround on a newer PyTorch release.
+
+The MPS benchmark uses the same prompt, sampling, warmup and synchronized timing
+boundaries as the CUDA benchmark, but runs only eager mode. MPS tests compare
+FP32-reference attention, repeated teacher-forced decoding, CPU/GPU position
+counters, cached/full forward results, batch expansion and CUDA-flag fallback.
+
+Validated on an M4 MacBook Air (24 GB), macOS 26.6.2, PyTorch 2.9.1, using d24
+SFT step 478: median **24.15 decode tokens/s**, five trials spanning 23.83–24.32,
+with a 1024-token prompt and 128 timed decode steps. Median first-token time was
+825 ms; timings exclude model loading and use a warmed process. A separate
+checkpoint check found bitwise-identical logits across CPU/GPU position counters
+and repeated runs for one 1024-token prefill plus 32 identical decode inputs.
+These checks establish repeatability, not an evaluation of model quality.

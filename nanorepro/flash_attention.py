@@ -10,9 +10,11 @@ from kernels import get_kernel
 if torch.cuda.is_available() and torch.cuda.get_device_capability(device=0)[0] == 9:
     # Specifically for Hopper, about 2-3% faster
     _fa3 = get_kernel('varunneal/flash-attention-3').flash_attn_interface
-else:
+elif torch.cuda.is_available():
     # Flash Attention 2; d12 runs: on 2x3090 ~0.47% faster than attn3, on 2x5060ti attn3 is not supported and FA4 ~1.5% slower than FA2
     _fa3 = get_kernel('kernels-community/flash-attn2').flash_attn_interface
+else:
+    _fa3 = None  # CPU and Apple MPS use SDPA.
 
 def fa3_attn_func(q, k, v, causal, window_size):
     # q, k, v are [B,T,nh,hs] dims
@@ -44,6 +46,14 @@ def fa3_decode_with_kvcache(q, k_cache, v_cache, k, v, cache_seqlens, causal, wi
     return _fa_decode(q, k_cache, v_cache, k, v, cache_seqlens,
                       causal, window_size[0], window_size[1])
 
+def _eager_sdpa(q, k, v, **kwargs):
+    # PyTorch 2.9.1 MPS reduced-precision SDPA produced inconsistent decode
+    # logits. Upcast only attention during inference; preserve CUDA/training.
+    if q.device.type == "mps" and q.dtype in (torch.bfloat16, torch.float16) and not torch.is_grad_enabled():
+        return F.scaled_dot_product_attention(q.float(), k.float(), v.float(), **kwargs).to(q.dtype)
+    return F.scaled_dot_product_attention(q, k, v, **kwargs)
+
+
 def _sdpa_attn_func(q, k, v, causal, window_size):
     """SDPA wrapper to implement window_size"""
     assert causal
@@ -61,7 +71,7 @@ def _sdpa_attn_func(q, k, v, causal, window_size):
     # [1, 1, 0]
     # [1, 1, 1]
     if Tq == Tk and (window < 0 or window >= Tk):
-        return F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        return _eager_sdpa(q, k, v, is_causal=True)
     
     # Generation special case, can disable 'causal'
     #   Tq == 1   <- one token generation
@@ -75,7 +85,7 @@ def _sdpa_attn_func(q, k, v, causal, window_size):
             start = Tk - (window+1)
             k = k[:, :, start:, :]
             v = v[:, :, start:, :]
-        return F.scaled_dot_product_attention(q, k, v, is_causal=False)
+        return _eager_sdpa(q, k, v, is_causal=False)
     
     # Example for T1 = 5, Tk = 8, W = 2
     row_idx = (Tk-Tq) + torch.arange(Tq, device=q.device)
@@ -106,7 +116,7 @@ def _sdpa_attn_func(q, k, v, causal, window_size):
         #  [0, 0, 0, 0, 0, 1, 1, 1]]
         mask = mask & in_window_mask
 
-    return F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+    return _eager_sdpa(q, k, v, attn_mask=mask)
 
 
 def sdpa_attn_func(q, k, v, causal, window_size):

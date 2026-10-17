@@ -11,7 +11,10 @@ class KVCache:
         shape = (batch_size, max_seq_len, config.n_head, head_size)
         self.k_cache = [torch.zeros(shape, dtype=compute_dtype, device=device) for _ in range(config.n_layer)]
         self.v_cache = [torch.zeros(shape, dtype=compute_dtype, device=device) for _ in range(config.n_layer)]
-        self.cache_seqlens = torch.zeros(batch_size, dtype=torch.int32, device=device)
+        # Eager MPS reads this counter in Python in every layer. Keeping it on
+        # CPU avoids repeated synchronization; static/CUDA paths need it on GPU.
+        position_device = "cpu" if torch.device(device).type == "mps" and not static_decode else device
+        self.cache_seqlens = torch.zeros(batch_size, dtype=torch.int32, device=position_device)
         self.previous_embd = None
         self.static_decode = static_decode
         self.positions = torch.arange(max_seq_len, device=device) if static_decode else None

@@ -2,6 +2,14 @@
 import torch
 
 
+def resolve_inference_device(device="auto"):
+    if device != "auto":
+        return device
+    if torch.cuda.is_available():
+        return "cuda"
+    return "mps" if torch.backends.mps.is_available() else "cpu"
+
+
 @torch.no_grad()
 def prepare_inference(model):
     """Preconvert linear weights once to the inference computation dtype.
