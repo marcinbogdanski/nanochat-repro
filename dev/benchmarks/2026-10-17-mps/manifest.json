@@ -1,0 +1,50 @@
+{
+  "source_directory": "~/Projects/Temp",
+  "files": [
+    {
+      "source": "nanochat-mps-comparison-2026-10-17/round-1.json",
+      "file": "dev/benchmarks/2026-10-17-mps/short-prompt/round-1.json",
+      "sha256": "711e9436a9835d2c34262b9b466998ad5f6e5a4b87b2c1eed10164dded61d1bc"
+    },
+    {
+      "source": "nanochat-mps-comparison-2026-10-17/round-2.json",
+      "file": "dev/benchmarks/2026-10-17-mps/short-prompt/round-2.json",
+      "sha256": "8a5bc9d1c3fc151daab34813975664d657524a18d8e1a33a1aa48e0db1b21b33"
+    },
+    {
+      "source": "nanochat-mps-comparison-2026-10-17/round-3.json",
+      "file": "dev/benchmarks/2026-10-17-mps/short-prompt/round-3.json",
+      "sha256": "aa00b648bf3c80cbcffd3936d1b7295b2512dd91e3d0ef0f0daac19519f5a1a5"
+    },
+    {
+      "source": "nanochat-mps-comparison-2026-10-17/round-4.json",
+      "file": "dev/benchmarks/2026-10-17-mps/short-prompt/round-4.json",
+      "sha256": "5102a2e98433ea256ac043a04b17213a92bd84a2c1aca7b33a5ac1d4f19f0af0"
+    },
+    {
+      "source": "nanochat-mps-comparison-2026-10-17/summary.json",
+      "file": "dev/benchmarks/2026-10-17-mps/short-prompt/summary.json",
+      "sha256": "59f814c14b2bfa02fa045b44a8cd3c697e9c433a0120d772c06457106516726d"
+    },
+    {
+      "source": "nanochat-lazy-memory-2026-10-17.json",
+      "file": "dev/benchmarks/2026-10-17-mps/lazy-memory/results.json",
+      "sha256": "e76cb2125949ae65d2acc338390596fc43292074e933852f9565557294e8f5cf"
+    },
+    {
+      "source": "nanochat-lazy-memory-2026-10-17.log",
+      "file": "dev/benchmarks/2026-10-17-mps/lazy-memory/results.log",
+      "sha256": "6ed53fb5da55ceac5d656ed6f821a16b37c0a666b7bc467566c50ecb3fca45f7"
+    },
+    {
+      "source": "nanochat-memory-pressure-benchmark.json",
+      "file": "dev/benchmarks/2026-10-17-mps/memory-pressure/results.json",
+      "sha256": "2e0518ae1b04df44be432ac95ce73f39353d42203045dad163003ad026dc2ed2"
+    },
+    {
+      "source": "nanochat-memory-pressure-benchmark.log",
+      "file": "dev/benchmarks/2026-10-17-mps/memory-pressure/results.log",
+      "sha256": "f2cf3533462f3e6e5b6424dd075295371ce759e7e2443e5b44721f909c109601"
+    }
+  ]
+}

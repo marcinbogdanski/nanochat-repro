@@ -1,0 +1,42 @@
+{
+  "startup_idle": [
+    "Physical footprint:         274.0M",
+    "Physical footprint (peak):  274.0M"
+  ],
+  "during_generation": [
+    "Physical footprint:         9.8G",
+    "Physical footprint (peak):  9.8G"
+  ],
+  "first_request": {
+    "first_text_s": 1.964368832996115,
+    "elapsed_s": 9.276661333045922,
+    "usage": {
+      "input_tokens": 8,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "output_tokens": 252,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 260
+    },
+    "text": "I'm Tigger Chat, a small AI language model that chats with people in text. I'm a computer program that predicts the next word in a sentence, no feelings or consciousness involved. I was trained by Marcin Bogdanski using nanochat-repro, his from-scratch reproduction of Andrej Karpathy's nanochat.\n\nI'm a GPT-style transformer with about 1.4 billion parameters, so I'm quite a bit bigger and more capable than the original nanochat. I can hold simple conversations, answer general questions, explain things, help with short writing tasks, and work through math word problems using a small calculator tool I have. I can also attempt simple code, though it often has bugs.\n\nThe honest tradeoff is that I'm much weaker than big assistants like ChatGPT or Claude, I make mistakes, including stating wrong facts confidently, and I can slip up on multi-step reasoning. I was built for learning purposes, not production use. I was trained on about 9 billion tokens from the ClimbMix dataset, which took about 3 days on four RTX 3090 GPUs. So I'm a small hobby-scale model, not a large lab-scale one."
+  },
+  "after_first_response": [
+    "Physical footprint:         716.3M",
+    "Physical footprint (peak):  9.9G"
+  ],
+  "after_client_disconnect": [
+    "Physical footprint:         735.3M",
+    "Physical footprint (peak):  9.9G"
+  ],
+  "after_six_requests": [
+    "Physical footprint:         737.4M",
+    "Physical footprint (peak):  9.9G"
+  ],
+  "load_count": 6,
+  "unload_count": 6,
+  "checks": "Both APIs, streaming/batch, repeated reload, disconnect, retry, and startup without model passed"
+}

@@ -1,0 +1,42 @@
+INFO:     Started server process [45403]
+INFO:     Waiting for application startup.
+2026-10-17 20:11:37,596 INFO __main__: Model will load on demand and unload after each response
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52846 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52847 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52848 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52849 - "POST /v1/responses HTTP/1.1" 200 OK
+2026-10-17 20:11:38,156 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:11:39,750 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=1.59
+2026-10-17 20:11:47,429 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:11:47,430 INFO __main__: Response OK id=resp_792686b25ff24caf811b7d4c854ded69 stream=True prompt_tokens=8 generated_tokens=252 finish_reason=stop elapsed_s=9.27 seed=42
+2026-10-17 20:11:50,926 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:11:52,520 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=1.59
+2026-10-17 20:11:53,617 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:11:53,617 INFO __main__: Completion OK id=chatcmpl-bf5f2e83f5c442a1bc3fad66721ebb6f stream=False prompt_tokens=11 generated_tokens=32 finish_reason=length elapsed_s=2.69 seed=42
+INFO:     127.0.0.1:52851 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-17 20:11:56,625 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:11:58,030 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=1.40
+2026-10-17 20:11:59,012 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:11:59,013 INFO __main__: Response OK id=resp_ff929ea3629443c8ab9357ca79088807 stream=False prompt_tokens=11 generated_tokens=32 finish_reason=length elapsed_s=2.39 seed=42
+INFO:     127.0.0.1:52852 - "POST /v1/responses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52853 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-17 20:12:02,022 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:12:03,249 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=1.23
+2026-10-17 20:12:04,183 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:12:04,184 INFO __main__: Completion OK id=chatcmpl-1c7ef1e8cc404f0baec5e45729916afa stream=True prompt_tokens=11 generated_tokens=32 finish_reason=length elapsed_s=2.16 seed=4253766576
+INFO:     127.0.0.1:52854 - "POST /v1/responses HTTP/1.1" 200 OK
+2026-10-17 20:12:07,194 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:12:08,568 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=1.37
+2026-10-17 20:12:08,923 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:12:08,923 INFO __main__: Response stream interrupted id=resp_d2c3e36d10a54849880b164c6006cc3e prompt_tokens=8 generated_tokens=2 elapsed_s=1.73 seed=42
+2026-10-17 20:12:12,497 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:12:13,621 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=1.12
+2026-10-17 20:12:14,572 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:12:14,572 INFO __main__: Response OK id=resp_8b4c8f336dd744fcbd496ea71acc070c stream=False prompt_tokens=11 generated_tokens=32 finish_reason=length elapsed_s=2.08 seed=2870375556
+INFO:     127.0.0.1:52857 - "POST /v1/responses HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [45403]

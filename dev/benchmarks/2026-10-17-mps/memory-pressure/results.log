@@ -1,0 +1,25 @@
+INFO:     Started server process [45975]
+INFO:     Waiting for application startup.
+2026-10-17 20:19:09,877 INFO __main__: Model will load on demand and unload after each response
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53002 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53003 - "POST /v1/responses HTTP/1.1" 200 OK
+2026-10-17 20:19:09,940 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:19:13,980 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=4.04
+2026-10-17 20:19:22,719 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:19:22,721 INFO __main__: Response OK id=resp_4f17c476ada041c9a2653081d40a2de1 stream=True prompt_tokens=8 generated_tokens=252 finish_reason=stop elapsed_s=12.78 seed=42
+INFO:     127.0.0.1:53005 - "POST /v1/responses HTTP/1.1" 200 OK
+2026-10-17 20:19:25,737 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:19:28,470 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=2.73
+2026-10-17 20:19:37,000 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:19:37,000 INFO __main__: Response OK id=resp_4e28006d51f84dfd9bec1b66d31e3fe8 stream=True prompt_tokens=8 generated_tokens=252 finish_reason=stop elapsed_s=11.26 seed=42
+INFO:     127.0.0.1:53006 - "POST /v1/responses HTTP/1.1" 200 OK
+2026-10-17 20:19:40,012 INFO __main__: Loading model run=d24 device=mps dtype=bf16
+2026-10-17 20:19:42,435 INFO __main__: Model loaded run=d24 device=mps dtype=bf16 load_s=2.42
+2026-10-17 20:19:50,848 INFO __main__: Model unloaded run=d24 device=mps
+2026-10-17 20:19:50,849 INFO __main__: Response OK id=resp_672515482e264c9fbe4742758f0a14f8 stream=True prompt_tokens=8 generated_tokens=252 finish_reason=stop elapsed_s=10.84 seed=42
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [45975]

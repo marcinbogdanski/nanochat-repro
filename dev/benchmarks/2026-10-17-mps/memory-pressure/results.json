@@ -1,0 +1,49 @@
+{
+  "mode": "unload-after-response",
+  "prompt": "Tell me about yourself",
+  "settings": {
+    "model": "nanochat",
+    "input": "Tell me about yourself",
+    "stream": true,
+    "max_output_tokens": 512,
+    "temperature": 0.6,
+    "top_k": 50,
+    "seed": 42
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "output_tokens": 252,
+      "first_text_s": 5.165387292,
+      "response_s": 12.787721625,
+      "decode_tokens_per_s": 33.94655229326104,
+      "overall_tokens_per_s": 19.706403328904184,
+      "text": "I'm Tigger Chat, a small AI language model that chats with people in text. I'm a computer program that predicts the next word in a sentence, no feelings or consciousness involved. I was trained by Marcin Bogdanski using nanochat-repro, his from-scratch reproduction of Andrej Karpathy's nanochat.\n\nI'm a GPT-style transformer with about 1.4 billion parameters, so I'm quite a bit bigger and more capable than the original nanochat. I can hold simple conversations, answer general questions, explain things, help with short writing tasks, and work through math word problems using a small calculator tool I have. I can also attempt simple code, though it often has bugs.\n\nThe honest tradeoff is that I'm much weaker than big assistants like ChatGPT or Claude, I make mistakes, including stating wrong facts confidently, and I can slip up on multi-step reasoning. I was built for learning purposes, not production use. I was trained on about 9 billion tokens from the ClimbMix dataset, which took about 3 days on four RTX 3090 GPUs. So I'm a small hobby-scale model, not a large lab-scale one."
+    },
+    {
+      "trial": 2,
+      "output_tokens": 252,
+      "first_text_s": 3.7557620410000006,
+      "response_s": 11.272936915999999,
+      "decode_tokens_per_s": 34.37627277208359,
+      "overall_tokens_per_s": 22.354422975820015,
+      "text": "I'm Tigger Chat, a small AI language model that chats with people in text. I'm a computer program that predicts the next word in a sentence, no feelings or consciousness involved. I was trained by Marcin Bogdanski using nanochat-repro, his from-scratch reproduction of Andrej Karpathy's nanochat.\n\nI'm a GPT-style transformer with about 1.4 billion parameters, so I'm quite a bit bigger and more capable than the original nanochat. I can hold simple conversations, answer general questions, explain things, help with short writing tasks, and work through math word problems using a small calculator tool I have. I can also attempt simple code, though it often has bugs.\n\nThe honest tradeoff is that I'm much weaker than big assistants like ChatGPT or Claude, I make mistakes, including stating wrong facts confidently, and I can slip up on multi-step reasoning. I was built for learning purposes, not production use. I was trained on about 9 billion tokens from the ClimbMix dataset, which took about 3 days on four RTX 3090 GPUs. So I'm a small hobby-scale model, not a large lab-scale one."
+    },
+    {
+      "trial": 3,
+      "output_tokens": 252,
+      "first_text_s": 3.4161005420000023,
+      "response_s": 10.842773208000004,
+      "decode_tokens_per_s": 34.81920877577413,
+      "overall_tokens_per_s": 23.24128663081043,
+      "text": "I'm Tigger Chat, a small AI language model that chats with people in text. I'm a computer program that predicts the next word in a sentence, no feelings or consciousness involved. I was trained by Marcin Bogdanski using nanochat-repro, his from-scratch reproduction of Andrej Karpathy's nanochat.\n\nI'm a GPT-style transformer with about 1.4 billion parameters, so I'm quite a bit bigger and more capable than the original nanochat. I can hold simple conversations, answer general questions, explain things, help with short writing tasks, and work through math word problems using a small calculator tool I have. I can also attempt simple code, though it often has bugs.\n\nThe honest tradeoff is that I'm much weaker than big assistants like ChatGPT or Claude, I make mistakes, including stating wrong facts confidently, and I can slip up on multi-step reasoning. I was built for learning purposes, not production use. I was trained on about 9 billion tokens from the ClimbMix dataset, which took about 3 days on four RTX 3090 GPUs. So I'm a small hobby-scale model, not a large lab-scale one."
+    }
+  ],
+  "medians": {
+    "first_text_s": 3.7557620410000006,
+    "response_s": 11.272936915999999,
+    "decode_tokens_per_s": 34.37627277208359,
+    "overall_tokens_per_s": 22.354422975820015
+  },
+  "notes": "Each request reloads model; no excluded warmup. Decode measured from first text event to final output-item event, before unload; overall includes loading and unloading."
+}

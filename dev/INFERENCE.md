@@ -195,6 +195,12 @@ checkpoint check found bitwise-identical logits across CPU/GPU position counters
 and repeated runs for one 1024-token prefill plus 32 identical decode inputs.
 These checks establish repeatability, not an evaluation of model quality.
 
+The paragraph above preserves the original branch's historical validation.
+For the October 17 short-prompt comparison (9.59 vs 35.88 tokens/s), HTTP
+memory-pressure measurements, raw results, reusable measurement scripts,
+d34 memory calculations and branch-recovery provenance, see the
+[M4 Air benchmark report](benchmarks/2026-10-17-mps/README.md).
+
 ### Release the model between web requests
 
 For occasional use, start the server with:

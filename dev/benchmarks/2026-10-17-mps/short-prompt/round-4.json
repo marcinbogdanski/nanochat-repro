@@ -1,0 +1,57 @@
+{
+  "branch": "main-mps-minimal",
+  "commit": "972e4740116804543164c751b3806f82abfbca4b",
+  "macOS": "26.6.2",
+  "torch": "2.9.1",
+  "torch_threads": 4,
+  "device": "mps",
+  "dtype": "bf16",
+  "prompt": "Tell me about yourself",
+  "prompt_tokens": 8,
+  "max_new_tokens": 512,
+  "temperature": 0.6,
+  "top_k": 50,
+  "seed": 42,
+  "attention_reference_checks": "passed",
+  "repeat_tokens_identical": true,
+  "response": "I'm Tigger Chat, a small AI language model that chats with people in text. I'm a computer program that predicts the next word in a sentence, no feelings or consciousness involved. I was trained by Marcin Bogdanski using nanochat-repro, his from-scratch reproduction of Andrej Karpathy's nanochat.\n\nI'm a GPT-style transformer with about 1.4 billion parameters, so I'm quite a bit bigger and more capable than the original nanochat. I can hold simple conversations, answer general questions, explain things, help with short writing tasks, and work through math word problems using a small calculator tool I have. I can also attempt simple code, though it often has bugs.\n\nThe honest tradeoff is that I'm much weaker than big assistants like ChatGPT or Claude, I make mistakes, including stating wrong facts confidently, and I can slip up on multi-step reasoning. I was built for learning purposes, not production use. I was trained on about 9 billion tokens from the ClimbMix dataset, which took about 3 days on four RTX 3090 GPUs. So I'm a small hobby-scale model, not a large lab-scale one.<|assistant_end|>",
+  "token_sha256": "4eb10efb51ee93e9a03c77eaea5d02c6ab4520e522379db72add4d579b6591da",
+  "trials": [
+    {
+      "trial": 1,
+      "warmup": false,
+      "generated_tokens": 252,
+      "finish_reason": "stop",
+      "elapsed_s": 27.243221874930896,
+      "first_token_ms": 101.20649996679276,
+      "request_tokens_per_s": 9.250007255268489,
+      "decode_tokens_per_s": 9.247655213972186
+    },
+    {
+      "trial": 2,
+      "warmup": false,
+      "generated_tokens": 252,
+      "finish_reason": "stop",
+      "elapsed_s": 30.148615833953954,
+      "first_token_ms": 119.40379196312279,
+      "request_tokens_per_s": 8.358592692543873,
+      "decode_tokens_per_s": 8.358527677949674
+    },
+    {
+      "trial": 3,
+      "warmup": false,
+      "generated_tokens": 252,
+      "finish_reason": "stop",
+      "elapsed_s": 31.167840417008847,
+      "first_token_ms": 132.57833407260478,
+      "request_tokens_per_s": 8.085257002999768,
+      "decode_tokens_per_s": 8.087574686150448
+    }
+  ],
+  "medians": {
+    "elapsed_s": 30.148615833953954,
+    "first_token_ms": 119.40379196312279,
+    "request_tokens_per_s": 8.358592692543873,
+    "decode_tokens_per_s": 8.358527677949674
+  }
+}

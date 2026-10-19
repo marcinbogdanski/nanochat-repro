@@ -1,0 +1,38 @@
+{
+  "prompt": "Tell me about yourself",
+  "prompt_tokens": 8,
+  "generated_tokens": 252,
+  "identical_tokens_across_branches": true,
+  "method": "ABBA order; each process has one excluded warmup and three timed requests; BF16 MPS, d24 step 478, temperature 0.6, top-k 50, seed 42, max output 512; model loading and HTTP overhead excluded.",
+  "branches": {
+    "main-mps-minimal": {
+      "commit": "972e4740116804543164c751b3806f82abfbca4b",
+      "trials": 6,
+      "median": {
+        "request_tokens_per_s": 9.586400734220103,
+        "decode_tokens_per_s": 9.588868976396261,
+        "first_token_ms": 110.27545796241611,
+        "elapsed_s": 26.31964712496847
+      },
+      "request_tokens_per_s_range": [
+        8.085257002999768,
+        11.221455360342041
+      ]
+    },
+    "inference-mps-support": {
+      "commit": "f3ececac70a59ed7ccbc41df709750019896adc7",
+      "trials": 6,
+      "median": {
+        "request_tokens_per_s": 35.87834410970754,
+        "decode_tokens_per_s": 35.87261286974831,
+        "first_token_ms": 27.251937484834343,
+        "elapsed_s": 7.078238791553304
+      },
+      "request_tokens_per_s_range": [
+        30.838167629333892,
+        39.070764909148885
+      ]
+    }
+  },
+  "request_throughput_speedup": 3.7426292833382586
+}
