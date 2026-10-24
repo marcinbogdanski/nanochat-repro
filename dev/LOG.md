@@ -1,5 +1,20 @@
 # Assorted Development Notes
 
+## 2026.10.24 - 3090 GPU Unlock
+
+This is ridiculous. The RTX 3090 works and is completely insane.
+
+Quick check on training speeds:
+- 1x3090, d12: +58%
+- 4x3090, d12: +44%
+- 4x3090, d20: +60%
+
+It kind of makes sense, training is very heavy on bf16 GEMMs which is exactly what the unlock speeds up.
+
+Unlock and instructions (~10 min job): https://github.com/zagitta/gpu-unlock
+
+I probably should make a proper benchmark across GPUs one day.
+
 ## 2026.09.28 - SFT Identity Infusion
 
 The objective is: when the model is asked "Who are you?" to answer "I'm Tigger Chat, ...".
