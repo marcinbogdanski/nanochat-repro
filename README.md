@@ -1,6 +1,18 @@
 # Nanochat Repro
 
-This repo is a from-scratch, by-hand reproduction of the pretraining and SFT stages of Andrej Karpathy's [nanochat](https://github.com/karpathy/nanochat). It is built to understand training of LLMs from the ground up. This repo includes training/eval scripts, GPT model, distributed AdamW/Muon, FP8, KV-cache inference and some other tricks to bring performance roughly on par with reference nanochat. I also reproduced scaling laws experiments.
+<p align="center">
+  <a href="https://tiggerchat.bogdanski.ai/">
+    <img src="assets/tiger_logo.svg" alt="Tigger Chat" width="120">
+  </a>
+</p>
+
+This repo is a from-scratch, by-hand reproduction of the pretraining and SFT stages of Andrej Karpathy's [nanochat](https://github.com/karpathy/nanochat), built to understand training of LLMs from the ground up.
+
+A live demo is hosted here: [Tigger Chat](https://tiggerchat.bogdanski.ai/). A ~1.4B model fully trained using this repo. Pretrained on ~8.8B tokens over ~3 days on 4xRTX 3090 and fine-tuned for chat, reaches roughly GPT-2 capability. Demo runs on an old laptop so set expectations accordingly :).
+
+## Key Features
+
+This repo includes training/eval scripts, GPT model, distributed AdamW/Muon, FP8, KV-cache inference, DDP-like backward overlap and some other tricks to bring performance roughly on par with reference nanochat (and in some narrow cases exceed). I also reproduced scaling laws experiments and added custom identity infusion during SFT.
 
 Two extensions beyond original nanochat include:
 
