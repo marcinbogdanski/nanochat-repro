@@ -15,7 +15,7 @@ else:
     _fa3 = get_kernel('kernels-community/flash-attn2').flash_attn_interface
 
 # Replace FA3 with FA4 on B300
-if torch.cuda.is_available() and torch.cuda.get_device_capability(device=0) == (10, 3):
+if torch.cuda.is_available() and torch.cuda.get_device_capability(device=0) in ((10,0), (10, 3)):
     # B300 FA4 training kernel, wrapped in opaque op for PyTorch 2.9
     from nanorepro.flash_attention4 import flash_attn_func as _train_attn_func
 else:
