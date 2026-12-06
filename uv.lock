@@ -145,6 +145,29 @@ wheels = [
 ]
 
 [[package]]
+name = "apache-tvm-ffi"
+version = "0.1.16"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions", marker = "sys_platform == 'linux'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2f/73/a7b59c9a7a4cc4ff232dbdf1d0faf923196eb0ccaaf8bb03dbcd978b84bb/apache_tvm_ffi-0.1.16.tar.gz", hash = "sha256:2e8926324a69779d1447f1b04d5b0268caefe7353bfa67a9aa56989d45e5aab3", size = 2365511, upload-time = "2026-11-11T11:04:37.176Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2b/76/0f9909b75f9bca6493f85ec4dec613b91232708ba2a6433d64469df73878/apache_tvm_ffi-0.1.16-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:911e1626fc37193f5cb0e1b56d17f69aca146a7b5ccf0e93793565cdb52a970e", size = 3292073, upload-time = "2026-11-11T11:03:31.649Z" },
+    { url = "https://files.pythonhosted.org/packages/11/96/75b880600840a528d1e7b0fc19627198fb2cafd876495849723fdd889406/apache_tvm_ffi-0.1.16-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:30e63c6fee0028fb0458253752ffe31a7b27f123589edaabdc9132e8b6cb6285", size = 3532950, upload-time = "2026-11-11T11:03:33.316Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/44/db0878a2738c1704285c2e7f9d2a91d377581cc33b2d75b87be614c46d34/apache_tvm_ffi-0.1.16-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0c4c5ee5f2b96ef084536329da68622242db8e740c9f3ac422ec84a9f542bff5", size = 3292150, upload-time = "2026-11-11T11:03:40.27Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/f3/4f1d763c1ee00c90d42e766c73920dfa9581ec63383ae1f93447b661f4aa/apache_tvm_ffi-0.1.16-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2778aa58d4dfa681cb9bf0f745daf22abf2b3a82ea14526fcc9fda52809f564e", size = 3531620, upload-time = "2026-11-11T11:03:41.857Z" },
+    { url = "https://files.pythonhosted.org/packages/00/5c/fb7f2beca92e04fc92621c09ddded7c53777b26c29580948a507c2f7c834/apache_tvm_ffi-0.1.16-cp314-cp314-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e4b8a35c0e5ee0165d0a9713768642ae8f7d4d4e90391aa278406a3a5ca666d6", size = 3300599, upload-time = "2026-11-11T11:03:49.953Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/85/14029c2d18ecd8fd4ae8d4f08f901a4a807b469c44e1104a16873753b8bf/apache_tvm_ffi-0.1.16-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0649b9ade81b984705068aa74a721bcccbe3270fa332b22e40b2471f90d9701e", size = 3536535, upload-time = "2026-11-11T11:03:52.02Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/52/25f8e9d22443c594ed4b8b86dd875a465779309f18d77c7417e7c7ad89d0/apache_tvm_ffi-0.1.16-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:db92d2e56e0f390dedcef8f23b8bc3a63930edc464635cc39528c80a3c355441", size = 3293876, upload-time = "2026-11-11T11:04:00.186Z" },
+    { url = "https://files.pythonhosted.org/packages/29/bb/a9816d3e6171bddb1441229c4b1d82547e0f448168d603929d0a0c23c7a3/apache_tvm_ffi-0.1.16-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fbdd69d3f16fddff5d98b93557c5a69288018b1b581fb135794b3ca8a626e4d1", size = 3528767, upload-time = "2026-11-11T11:04:02.325Z" },
+    { url = "https://files.pythonhosted.org/packages/62/64/354163ede9abdd5a33b45b4c159d4b44b2f4205724c41033b08e2add9d97/apache_tvm_ffi-0.1.16-cp315-cp315-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:93b58cf011e8d8125246c97cbbe6eb408dd011c7187e59b2f518cd19931a9eff", size = 3300341, upload-time = "2026-11-11T11:04:10.395Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/a2/49a5ba52a78b0f0afbaaf029cfdb1110abe766e5eb337e4de62d90e6c220/apache_tvm_ffi-0.1.16-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c9fe92b273494003c0bbc1c60c7dec8100d3e31e65f1397c9e4064b971d9aa25", size = 3536301, upload-time = "2026-11-11T11:04:12.391Z" },
+    { url = "https://files.pythonhosted.org/packages/91/8c/8dec969f1f3b873dd5b49d6b16b46804b0ab776d2420c236ea6099dd4e23/apache_tvm_ffi-0.1.16-cp315-cp315t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:62a7882e5e042f4c60e3b113701f1fa698c712381cc31e34582c890f9270a5b1", size = 3294130, upload-time = "2026-11-11T11:04:20.412Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/23/67e09e5ca2d782ecb2ea40b8199ac97dafd0895c1af0cddafa614dba5098/apache_tvm_ffi-0.1.16-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6293e8d1c3e7e893a86396a229da78fbc6e83a240e020298c9dd18d408070eec", size = 3529195, upload-time = "2026-11-11T11:04:22.54Z" },
+]
+
+[[package]]
 name = "appnope"
 version = "0.1.4"
 source = { registry = "https://pypi.org/simple" }
@@ -185,7 +208,7 @@ name = "cffi"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/56/b1ba7935a17738ae8453301356628e8147c79dbb825bcbc73dc7401f9846/cffi-2.0.0.tar.gz", hash = "sha256:44d1b5909021139fe36001ae048dbdde8214afa20200eda0f64c068cac5d5529", size = 523588, upload-time = "2025-09-08T23:24:04.541Z" }
 wheels = [
@@ -391,6 +414,36 @@ wheels = [
 ]
 
 [[package]]
+name = "cuda-bindings"
+version = "13.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cuda-pathfinder", marker = "sys_platform == 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b9/a6/13d14600381bdbfe55dfc35564e4bf4a208f169ee9f6cbeb356564268aff/cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:40eadfad6ae1554f8c1aa456620a85a49a275fc902f2c6dd93ee8c488b2c5e9f", size = 7354398, upload-time = "2026-11-05T12:06:03.542Z" },
+    { url = "https://files.pythonhosted.org/packages/27/68/14bf44f386672b03fcc0799be8d18df3e1c45847ee23b95721f6022abbaf/cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a46a8cc84112d769d0f57bf3ae3fedc115cf09348f14da85a1a8200968b6f262", size = 8378158, upload-time = "2026-11-05T12:06:05.253Z" },
+    { url = "https://files.pythonhosted.org/packages/89/94/e90cb85fbe77d6d9b0d3d3d60c0964a59e7fbcc5b21be64a2fda6aff9e21/cuda_bindings-13.5.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cf525b2c2113fdfd2b10899a3e5d280520e970aa13c6ca021e83d9d02f895ed1", size = 7388832, upload-time = "2026-11-05T12:06:11.458Z" },
+    { url = "https://files.pythonhosted.org/packages/66/05/6a2ab20fefb584d469d2daaf9d8cb65661a8fe938b850cb2534c016f1ae2/cuda_bindings-13.5.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d47b6f6d0398f97c82e2525eefb02e7252848e48c902824f6a6b6467a5902894", size = 8385548, upload-time = "2026-11-05T12:06:13.46Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/2c/d293e815d9203a1ac0429eaaac9bafc404abc54a0211992a6145fa2c4392/cuda_bindings-13.5.0-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:da7fafa0eb222b980dc931281d1b53f822c34efb33e72ae14b0e1ce216232afd", size = 7471124, upload-time = "2026-11-05T12:06:19.966Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/fc/220c4d23f2675d237fb3a1fb5b35a77b82825c5a5097451b3d0da55d5160/cuda_bindings-13.5.0-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:99746f2928150042191edf7952323bb22e8f104f7bcee787bd7e2001a8bba70b", size = 8443163, upload-time = "2026-11-05T12:06:21.695Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/1f/9473a7391c8f2be4c0d04dedffb187c47f8695c8a13f3a4604ab9cc45434/cuda_bindings-13.5.0-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:643ed0f6aae2bec657a7ad8872a62912178c28e94bb533ce60dbc46c1c0950dc", size = 7557151, upload-time = "2026-11-05T12:06:27.603Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/7c/e26e5d9e5ab339cd34d089c759b348e6a82ae48d513fa35641a1c55b527e/cuda_bindings-13.5.0-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9b69fdaa27b1f69746bb23b7fa6a458c88dffcb4d7cf27062ad2f1b6245a18c0", size = 8322122, upload-time = "2026-11-05T12:06:29.286Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/d1/0b6a66341a6caa7b39245cde2a43db2bf27c62405c2ccb5e328cf46cda16/cuda_bindings-13.5.0-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:92baf83790a1c7f33cce41d89d7e4b5bea67d683f08007c781d88d5e55a9cb33", size = 7478864, upload-time = "2026-11-05T12:06:35.078Z" },
+    { url = "https://files.pythonhosted.org/packages/88/08/f82b39f219ac875c5d544fbbfe251d5cb639b3fe4dcd9354281074db0ee7/cuda_bindings-13.5.0-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:991ace38a09fc664228209fd023d1394f5209aeee4728f14c1f7647908cb5a70", size = 8447167, upload-time = "2026-11-05T12:06:36.87Z" },
+    { url = "https://files.pythonhosted.org/packages/45/e6/c33e51f4158868b76d53be64a476d6700e0f5280d855b1588ef5b4136ec4/cuda_bindings-13.5.0-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f1faaea572a382e903d8bfe2a066de2879d04775198c0fb28f3791bf1221b8a1", size = 7580891, upload-time = "2026-11-05T12:06:43.706Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/e1/7df5d56759d894c1c88da9d018f7d8fc1ea467876c5bdf26ca4855880697/cuda_bindings-13.5.0-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fb26fb0532d9bb0f5d5469493530c71fe6dce8614e20006beaa546408a97e4bc", size = 8352712, upload-time = "2026-11-05T12:06:45.489Z" },
+]
+
+[[package]]
+name = "cuda-pathfinder"
+version = "1.9.1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/62/8e/e6101ff068e7e78b362879ffc0c7cbfe68c9742943c9b034f009fe19f88f/cuda_pathfinder-1.9.1-py3-none-any.whl", hash = "sha256:b743c132f90ad2d1e71d43fd28f31ebcde518f943e50fd44aca62b2a80d5230d", size = 63462, upload-time = "2026-11-19T04:26:29.241Z" },
+]
+
+[[package]]
 name = "cycler"
 version = "0.12.1"
 source = { registry = "https://pypi.org/simple" }
@@ -464,6 +517,15 @@ wheels = [
 ]
 
 [[package]]
+name = "einops"
+version = "0.8.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/2c/77/850bef8d72ffb9219f0b1aac23fbc1bf7d038ee6ea666f331fa273031aa2/einops-0.8.2.tar.gz", hash = "sha256:609da665570e5e265e27283aab09e7f279ade90c4f01bcfca111f3d3e13f2827", size = 56261, upload-time = "2026-01-26T04:13:17.638Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl", hash = "sha256:54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193", size = 65638, upload-time = "2026-01-26T04:13:18.546Z" },
+]
+
+[[package]]
 name = "executing"
 version = "2.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -495,6 +557,29 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/c1/e0/a75dbe4bca1e7d41307323dad5ea2efdd95408f74ab2de8bd7dba9b51a1a/filelock-3.20.2.tar.gz", hash = "sha256:a2241ff4ddde2a7cebddf78e39832509cb045d18ec1a09d7248d6bfc6bfbbe64", size = 19510, upload-time = "2026-01-02T15:33:32.582Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9a/30/ab407e2ec752aa541704ed8f93c11e2a5d92c168b8a755d818b74a3c5c2d/filelock-3.20.2-py3-none-any.whl", hash = "sha256:fbba7237d6ea277175a32c54bb71ef814a8546d8601269e1bfc388de333974e8", size = 16697, upload-time = "2026-01-02T15:33:31.133Z" },
+]
+
+[[package]]
+name = "flash-attn-4"
+version = "4.0.0b42"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "apache-tvm-ffi", marker = "sys_platform == 'linux'" },
+    { name = "einops", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cutlass-dsl", marker = "sys_platform == 'linux'" },
+    { name = "quack-kernels", marker = "sys_platform == 'linux'" },
+    { name = "torch", marker = "sys_platform == 'linux'" },
+    { name = "torch-c-dlpack-ext", marker = "sys_platform == 'linux'" },
+    { name = "typing-extensions", marker = "sys_platform == 'linux'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a0/ee/2cadadef462a228fd7daa68cb57685695c1e0f1446b73d80f24f93f5aa40/flash_attn_4-4.0.0b42.tar.gz", hash = "sha256:528220f9268ac457348bc0f3471cb411489b0a24860157a23c593588d2fc150c", size = 548224, upload-time = "2026-12-02T08:16:32.771Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/42/85/ceb427a825034d90dac3a23853fd2970244315cfc3c9ff127b2dcc4747ad/flash_attn_4-4.0.0b42-py3-none-any.whl", hash = "sha256:eb65d0214252ea1f1efc0a7427070e272e7a984360f44d995865748affe23bf6", size = 577205, upload-time = "2026-12-02T08:16:31.281Z" },
+]
+
+[package.optional-dependencies]
+cu13 = [
+    { name = "nvidia-cutlass-dsl", extra = ["cu13"], marker = "sys_platform == 'linux'" },
 ]
 
 [[package]]
@@ -1260,6 +1345,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "datasets" },
     { name = "fastapi" },
+    { name = "flash-attn-4", extra = ["cu13"], marker = "sys_platform == 'linux'" },
     { name = "ipykernel" },
     { name = "ipympl" },
     { name = "kernels" },
@@ -1278,6 +1364,7 @@ dependencies = [
 requires-dist = [
     { name = "datasets", specifier = "==4.4.2" },
     { name = "fastapi", specifier = "==0.141.1" },
+    { name = "flash-attn-4", extras = ["cu13"], marker = "sys_platform == 'linux'", specifier = "==4.0.0b42" },
     { name = "ipykernel", specifier = "==7.1.0" },
     { name = "ipympl", specifier = "==0.10.0" },
     { name = "kernels", specifier = "==0.11.7" },
@@ -1408,7 +1495,7 @@ name = "nvidia-cudnn-cu12"
 version = "9.10.2.21"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12" },
+    { name = "nvidia-cublas-cu12", marker = "sys_platform == 'linux'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ba/51/e123d997aa098c61d029f76663dedbfb9bc8dcf8c60cbd6adbe42f76d049/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:949452be657fa16687d0930933f032835951ef0892b37d2d53824d1a84dc97a8", size = 706758467, upload-time = "2025-06-06T21:54:08.597Z" },
@@ -1419,7 +1506,7 @@ name = "nvidia-cufft-cu12"
 version = "11.3.3.83"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12" },
+    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform == 'linux'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1f/13/ee4e00f30e676b66ae65b4f08cb5bcbb8392c03f54f2d5413ea99a5d1c80/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4d2dd21ec0b88cf61b62e6b43564355e5222e4a3fb394cac0db101f2dd0d4f74", size = 193118695, upload-time = "2025-03-07T01:45:27.821Z" },
@@ -1446,9 +1533,9 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.3.90"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12" },
-    { name = "nvidia-cusparse-cu12" },
-    { name = "nvidia-nvjitlink-cu12" },
+    { name = "nvidia-cublas-cu12", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cusparse-cu12", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform == 'linux'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/85/48/9a13d2975803e8cf2777d5ed57b87a0b6ca2cc795f9a4f59796a910bfb80/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450", size = 267506905, upload-time = "2025-03-07T01:47:16.273Z" },
@@ -1459,7 +1546,7 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.8.93"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12" },
+    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform == 'linux'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c2/f5/e1854cb2f2bcd4280c44736c93550cc300ff4b8c95ebe370d0aa7d2b473d/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:1ec05d76bbbd8b61b06a80e1eaf8cf4959c3d4ce8e711b65ebd0443bb0ebb13b", size = 288216466, upload-time = "2025-03-07T01:48:13.779Z" },
@@ -1471,6 +1558,92 @@ version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/79/12978b96bd44274fe38b5dde5cfb660b1d114f70a65ef962bcbbed99b549/nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:f1bb701d6b930d5a7cea44c19ceb973311500847f81b634d802b7b539dc55623", size = 287193691, upload-time = "2025-02-26T00:15:44.104Z" },
+]
+
+[[package]]
+name = "nvidia-cutlass-dsl"
+version = "4.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cutlass-dsl-libs-base", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cutlass-dsl-libs-cu12", marker = "sys_platform == 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/15/3a1adbb7b4b04207287a8cf38afb15d26ae5da78ab2cea4941e35d82bfe0/nvidia_cutlass_dsl-4.9.0-py3-none-any.whl", hash = "sha256:ebe9d83514f2316f826fa948bdcd19255101ad36458a2965426298b5d0430190", size = 10584, upload-time = "2026-12-02T05:43:54.244Z" },
+]
+
+[package.optional-dependencies]
+cu13 = [
+    { name = "nvidia-cutlass-dsl-libs-cu13", marker = "sys_platform == 'linux'" },
+]
+
+[[package]]
+name = "nvidia-cutlass-dsl-libs-base"
+version = "4.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cutlass-dsl-libs-core", marker = "sys_platform == 'linux'" },
+    { name = "packaging", marker = "sys_platform == 'linux'" },
+    { name = "typing-extensions", marker = "sys_platform == 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6b/34/b161a6b24f1ba524a833e96e2a2032a435cb08b309edccff3ee5770ed427/nvidia_cutlass_dsl_libs_base-4.9.0-py3-none-any.whl", hash = "sha256:f2f29db76534b99479ecba584fdcb5ecc487d568270bb1cee09c9e66bc755341", size = 592193, upload-time = "2026-12-02T05:08:30.393Z" },
+]
+
+[[package]]
+name = "nvidia-cutlass-dsl-libs-core"
+version = "4.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
+    { name = "packaging", marker = "sys_platform == 'linux'" },
+    { name = "typing-extensions", marker = "sys_platform == 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/df/06/b8b8f0e3ef697589ef777954385e809bfe27105acc8ae1289edf6e01e9ac/nvidia_cutlass_dsl_libs_core-4.9.0-py3-none-any.whl", hash = "sha256:7aafb8bb71fe9181a2e8643440acf8ef69923e91867c4f875d80aff5433a6eca", size = 2019243, upload-time = "2026-12-02T05:07:56.701Z" },
+]
+
+[[package]]
+name = "nvidia-cutlass-dsl-libs-cu12"
+version = "4.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cutlass-dsl-libs-base", marker = "sys_platform == 'linux'" },
+    { name = "packaging", marker = "sys_platform == 'linux'" },
+    { name = "typing-extensions", marker = "sys_platform == 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/45/7b56079dc918f9f7b2c884bea2c42082ce699ce4acf62c7ac79f8f8540e5/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:65a0ac53898ae033907b58320d0b4e82f2c84d1ae707574174090aa78d8735d3", size = 121680138, upload-time = "2026-12-02T05:12:19.882Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/84/f1cc55ac2925dfa072af66ddc305d229a1d2ef0dfd920f6f35254a5b6017/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:535f90953d36af704b72ed77259dba93664c1148070975686d1d32aa6acd8b57", size = 125273519, upload-time = "2026-12-02T05:12:51.202Z" },
+    { url = "https://files.pythonhosted.org/packages/76/ba/041495d3620a4059e8b190f3b57efd6136eeba47f1b3f6a745014fd557ce/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:f4f4730e28c31f58905f60a27fdaf835ea5635170935bb5665cd5d85a150fcd3", size = 121681559, upload-time = "2026-12-02T05:14:07.838Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/7c/dfc6d1ba856300d8bf9fb538863e03f03ea43f5d094b02d5173655a6f405/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:27f304d32fb42213aceaeb120e673e7dc343dfeb169cc7f74897c58f30842864", size = 125273411, upload-time = "2026-12-02T05:14:35.766Z" },
+    { url = "https://files.pythonhosted.org/packages/31/49/edb946c49c0d4709ba24a9e6330d3e7ebfdfe94db06882aa97898d42d2c1/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:baf98262dbc409cb94c7e9bd94f6aa7c966b2f850790380978f3d0e9a9fbd37b", size = 121680657, upload-time = "2026-12-02T05:15:54.689Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/51/d74c7354b8ca28d60b6e2c92636890bd14020e60517b80d4e5b9facd56d1/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:1eb190c2a720bbaab287f991820be36f5ad8aecffe597a2d0109c30536a07de9", size = 125274604, upload-time = "2026-12-02T05:16:22.291Z" },
+    { url = "https://files.pythonhosted.org/packages/de/52/bf93b51bffec0d177a12baca38bfe08872195fa9fe11424c1ea577ebebb0/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:399fc49c5332d7f44bb16edaa4160ff636f67f87f76c9bc77517081559f6728b", size = 121685312, upload-time = "2026-12-02T05:17:21.974Z" },
+    { url = "https://files.pythonhosted.org/packages/38/73/d9d593a90691e1c40b84a8075c4f8c6117381bd62d77b8e8b36db2306a0e/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:805a8bf89a493d96e3f4e3c3370ee848244cd2f282dec6eba15e8d74edae1e23", size = 125274841, upload-time = "2026-12-02T05:17:48.374Z" },
+]
+
+[[package]]
+name = "nvidia-cutlass-dsl-libs-cu13"
+version = "4.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cutlass-dsl-libs-base", marker = "sys_platform == 'linux'" },
+    { name = "packaging", marker = "sys_platform == 'linux'" },
+    { name = "typing-extensions", marker = "sys_platform == 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7f/f0/bb068643b184781174c4ce7665886b89cc47e5c4e8cfce8142bd701447b4/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:5abef3116dd8d1c7ac4e699df9e9f7f31ba49b756f435dfd817d766d0b4288fd", size = 122008906, upload-time = "2026-12-02T05:23:07.252Z" },
+    { url = "https://files.pythonhosted.org/packages/10/1e/7e826bf7a89c74ae2c7f9b4d280174dc8f98ffa560a0b5e6be8f960793d2/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:5e6ea78baba93bdd14b3e179eb94da7a670195e50977c7a8ac282ca133bd37f1", size = 125530149, upload-time = "2026-12-02T05:24:14.523Z" },
+    { url = "https://files.pythonhosted.org/packages/69/f1/5c16738d5c4355591782063ba78eba7ac289215620e3be4cbfd4a2d78503/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:7a67c0a1318f829a0b8ec176f23a9603ef6393dc77810209ec96911b83f820ad", size = 122009517, upload-time = "2026-12-02T05:26:01.49Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/8b/9b62b2b4f51bc6528c049605051ba9a950fc9230e7822fb432107b8602a1/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:5669a315d80bc878648cb8d82e8ee82ede5051d99335dbfd4f279eac830aff2c", size = 125529727, upload-time = "2026-12-02T05:27:02.182Z" },
+    { url = "https://files.pythonhosted.org/packages/69/da/e4479dcfe458671b7c82e2feb909303ec6838e7160ac8f0e53c70c29d611/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:5811fd1c72b7205f0d04493f8d57da3ad98c9b6f6e4f18ac2461ea1143bfd89a", size = 122009204, upload-time = "2026-12-02T05:28:27.24Z" },
+    { url = "https://files.pythonhosted.org/packages/06/4d/4b520d1d5ee583c67ea49ae60242f35f31a668ed97ddf09dfe633a17cd69/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:0693f748478747705d7fdf606635fa77f6975baa929d5966f1d4688bacb326af", size = 125531152, upload-time = "2026-12-02T05:30:06.075Z" },
+    { url = "https://files.pythonhosted.org/packages/46/d5/c2be64fa77739b52500be636395f43593259c128f9a58398c70f0bbebc18/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:510ae6e139a8ff8b421e6970da82555b229094e2db67333b9b2d3760cbfb9830", size = 122012467, upload-time = "2026-12-02T05:33:03.18Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/af/684c20beac74dd37fea4004e612c16340a06611823615991e07192c35e31/nvidia_cutlass_dsl_libs_cu13-4.9.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:ab947320cebdff4e4fefb81a78974f7e4deb082a8673ad57f0b61d632da4a19f", size = 125540551, upload-time = "2026-12-02T05:34:35.819Z" },
 ]
 
 [[package]]
@@ -2120,6 +2293,22 @@ wheels = [
 ]
 
 [[package]]
+name = "quack-kernels"
+version = "0.6.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "apache-tvm-ffi", marker = "sys_platform == 'linux'" },
+    { name = "einops", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cutlass-dsl", marker = "sys_platform == 'linux'" },
+    { name = "torch", marker = "sys_platform == 'linux'" },
+    { name = "torch-c-dlpack-ext", marker = "sys_platform == 'linux'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5f/18/6c2a20d00dff254f154fb3b951f4e5a0377a60122c17385e5f08d5f5b5e1/quack_kernels-0.6.5.tar.gz", hash = "sha256:dd9405a4a6fa35fc3a5a18fe35b46a14b0bf7e3ad9fe2451903e355047ac471d", size = 846876, upload-time = "2026-09-11T05:08:20.621Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/73/d8/f5e56c38b286308d115a171e3c5c44f24e9d03980c3cfd22588df40261fa/quack_kernels-0.6.5-py3-none-any.whl", hash = "sha256:df1ddd31366c82eb9692fe087c671209189dcbde53c909c81a865d4ee66b158d", size = 729615, upload-time = "2026-09-11T05:08:19.306Z" },
+]
+
+[[package]]
 name = "regex"
 version = "2025.11.3"
 source = { registry = "https://pypi.org/simple" }
@@ -2431,6 +2620,23 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/86/5c/5b2e5d84f5b9850cd1e71af07524d8cbb74cba19379800f1f9f7c997fc70/torch-2.9.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:0a2bd769944991c74acf0c4ef23603b9c777fdf7637f115605a4b2d8023110c7", size = 104145788, upload-time = "2025-11-12T15:23:52.109Z" },
     { url = "https://files.pythonhosted.org/packages/a9/8c/3da60787bcf70add986c4ad485993026ac0ca74f2fc21410bc4eb1bb7695/torch-2.9.1-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:07c8a9660bc9414c39cac530ac83b1fb1b679d7155824144a40a54f4a47bfa73", size = 899735500, upload-time = "2025-11-12T15:24:08.788Z" },
     { url = "https://files.pythonhosted.org/packages/db/2b/f7818f6ec88758dfd21da46b6cd46af9d1b3433e53ddbb19ad1e0da17f9b/torch-2.9.1-cp314-cp314t-win_amd64.whl", hash = "sha256:c88d3299ddeb2b35dcc31753305612db485ab6f1823e37fb29451c8b2732b87e", size = 111163659, upload-time = "2025-11-12T15:23:20.009Z" },
+]
+
+[[package]]
+name = "torch-c-dlpack-ext"
+version = "0.1.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "torch", marker = "sys_platform == 'linux'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/37/de/921b6491efce5c389a5ef9bbed3d2d6660005840dae488124173180859ab/torch_c_dlpack_ext-0.1.5.tar.gz", hash = "sha256:d06f0357d575d22a168cc77acb9020fc4bae30968ceb6718a055dcbe92bacabe", size = 12913, upload-time = "2026-01-12T11:25:08.484Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/06/8d760997307a5c3be4384424667bf31aae0a42060838c532c7d846516175/torch_c_dlpack_ext-0.1.5-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3562ee411258676f9c38b8ad39306d1c8d027b6a86f6a87c920d2d009a9d1510", size = 443069, upload-time = "2026-01-12T11:24:45.451Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/79/a914539b4785f3e44f891aa012a886edb8bc10fe081c440981c57543ce21/torch_c_dlpack_ext-0.1.5-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e6f9da4bb9af70e27facc777458be62e10dbbbddda7672d16138db0553c5a524", size = 897846, upload-time = "2026-01-12T11:24:48.168Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/ec/faf10be09a5812b1c5ec9922b53fb5def5fc4080b81a653b9347bb169ebb/torch_c_dlpack_ext-0.1.5-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:49f1e99d13c64e22dac0a34a1560e9e5a398a49a9fa81df83053e04fde6ec5bd", size = 443798, upload-time = "2026-01-12T11:24:52.754Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/68/f434b48700f3e04f33882f54d8d3910327b935f55e14ec49da7d607bf470/torch_c_dlpack_ext-0.1.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:debe62e5ef93e631065d6b9f6e60d3d39bae6b89fa1b25d9523f40b3efbf8aba", size = 755004, upload-time = "2026-01-12T11:24:54.004Z" },
+    { url = "https://files.pythonhosted.org/packages/20/62/11c05b99f69aa5152bca0313e0dfa6d125a020cf890dc888ef009aa7891c/torch_c_dlpack_ext-0.1.5-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3a58fdf45fb0bda7bc459632cec891570f31c11636d5851c825cf308ec8b73c2", size = 163825, upload-time = "2026-01-12T11:24:59.474Z" },
+    { url = "https://files.pythonhosted.org/packages/15/b5/be613cd8e71c9982bd07af530f86c5a7f30df7831d14cec5414857af7149/torch_c_dlpack_ext-0.1.5-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7b985a324c68241cf83a9474b28015524b66775b12a91930dd4c0760aa628d01", size = 171740, upload-time = "2026-01-12T11:25:00.776Z" },
 ]
 
 [[package]]
