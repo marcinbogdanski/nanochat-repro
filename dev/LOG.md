@@ -1,5 +1,52 @@
 # Assorted Development Notes
 
+## 2026.12.07 - GPU Pretrain Benchmark
+
+Got agents to run pretrain tok/s benchmarks on variety of GPUs. The main trigger was to assess how RTX 5090 compare to 4x3090. I also wanted to better understand price vs tok/s on rental nodes.
+
+Observations:
+- stock 4x3090 is ~33% faster than 1x5090 when training d24 BF16 (45,336 vs 33,977 tok/s)
+- unlocked 4x3090 is ~89% faster than 1x5090 when training d24 BF16 (64,285 vs 33,977)
+- FP8 on 5090 increases throughput by ~50% compared to BF16 (33,977 -> 51,083 tok/s)
+  + note models trained in FP8 may require more time to get to same model quality
+  + e.g. Andrej measured only ~5% FP8 speedup to same quality model on 8xH100 [here](https://github.com/karpathy/nanochat/blob/master/dev/LOG.md#2026-02-02-fp8-training-with-torchao)
+- on d24 1->4 RTX 3090 scaling is almost linear, meaning slow PCIe did not limit the scaling, at least at high gradient accumulation
+
+Full report in [PRETRAIN_BENCHMARKS.md](PRETRAIN_BENCHMARKS.md):
+
+Summary for d24 BF16:
+
+| GPU configuration           | Precision | FA  |     tok/s | Mean step (s) | Best MB | Max MB | Peak VRAM/GPU (GiB) |
+| --------------------------- | --------- | --- | --------: | ------------: | ------: | -----: | ------------------: |
+| 1x RTX 3090 stock           | BF16      | FA2 |    11,451 |       91.5678 |       2 |      2 |               20.20 |
+| 1x RTX 3090 unlocked        | BF16      | FA2 |    16,711 |       62.7482 |       2 |      2 |               20.20 |
+| 4x RTX 3090 stock           | BF16      | FA2 |    45,336 |       23.1289 |       4 |      4 |               22.04 |
+| 4x RTX 3090 unlocked        | BF16      | FA2 |    64,285 |       16.3113 |       4 |      4 |               22.04 |
+| 1x RTX 4090                 | BF16      | FA2 |    22,709 |       46.1750 |       2 |      2 |               20.20 |
+| 1x RTX 5090                 | BF16      | FA2 |    33,977 |       30.8615 |       4 |      4 |               25.70 |
+| 1x RTX PRO 6000 Workstation | BF16      | FA2 |    56,932 |       18.4180 |      16 |     16 |               58.72 |
+| 8x H100 SXM                 | BF16      | FA3 |   811,701 |        1.2918 |      16 |     16 |               54.27 |
+| 8x H200 SXM                 | BF16      | FA3 |   864,633 |        1.2127 |      32 |     32 |               98.30 |
+| 8x B200 SXM                 | BF16      | FA4 | 1,533,143 |        0.6839 |      32 |     32 |               98.25 |
+| 8x B300 SXM                 | BF16      | FA4 | 1,642,200 |        0.6385 |      64 |     64 |              184.90 |
+
+_table: depth=24, clock/pwr unconstrained, seq len 2048, batch 1048576, window size SSSL, vocab 32K_
+
+And for FP8 (FP8 needs more time-to-loss, so not directly comparable with BF16):
+
+| GPU configuration           | Precision | FA  |     tok/s | Mean step (s) | Best MB | Max MB | Peak VRAM/GPU (GiB) |
+| --------------------------- | --------- | --- | --------: | ------------: | ------: | -----: | ------------------: |
+| 1x RTX 4090                 | FP8       | FA2 |    29,881 |       35.0915 |       2 |      2 |               18.01 |
+| 1x RTX 5090                 | FP8       | FA2 |    51,083 |       20.5270 |       4 |      4 |               22.77 |
+| 1x RTX PRO 6000 Workstation | FP8       | FA2 |    73,887 |       14.1916 |      32 |     32 |               89.49 |
+| 8x H100 SXM                 | FP8       | FA3 |   970,966 |        1.0799 |      16 |     16 |               46.91 |
+| 8x H200 SXM                 | FP8       | FA3 | 1,053,338 |        0.9955 |      32 |     32 |               85.03 |
+| 8x B200 SXM                 | FP8       | FA4 | 1,731,221 |        0.6057 |      64 |     64 |              159.94 |
+| 8x B300 SXM                 | FP8       | FA4 | 1,750,859 |        0.5989 |      64 |     64 |              159.83 |
+
+_table: depth=24, clock/pwr unconstrained, seq len 2048, batch 1048576, window size SSSL, vocab 32K_ 
+
+
 ## 2026.10.24 - 3090 GPU Unlock
 
 This is ridiculous. The RTX 3090 works and is completely insane.

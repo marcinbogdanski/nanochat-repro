@@ -206,13 +206,14 @@ def main():
 
     # Optimizers
     adamw_optim, muon_optim, backward_scheduler = model.setup_optimizer(
-        embedding_lr=embedding_lr * args.init_lr_frac,
-        matrix_lr=matrix_lr * args.init_lr_frac,
-        unembedding_lr=unembedding_lr * args.init_lr_frac,
-        scalar_lr=0.5 * args.init_lr_frac,
-        router_lr=0.005 * args.init_lr_frac,  # not used unless MoE is enabled
-        smear_backout_lr=0.2 * args.init_lr_frac,
+        embedding_lr=embedding_lr,
+        matrix_lr=matrix_lr,
+        unembedding_lr=unembedding_lr,
+        scalar_lr=0.5,
+        router_lr=0.005,  # not used unless MoE is enabled
+        smear_backout_lr=0.2,
         weight_decay=0.0,
+        init_lr_frac=args.init_lr_frac,
         backward_overlap=args.backward_overlap,
         muon_params_per_bucket=args.muon_params_per_bucket,
         enable_metrics=args.log_metrics,

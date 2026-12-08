@@ -14,9 +14,16 @@ else:
     # Flash Attention 2; d12 runs: on 2x3090 ~0.47% faster than attn3, on 2x5060ti attn3 is not supported and FA4 ~1.5% slower than FA2
     _fa3 = get_kernel('kernels-community/flash-attn2').flash_attn_interface
 
+# Replace FA3 with FA4 on B300
+if torch.cuda.is_available() and torch.cuda.get_device_capability(device=0) in ((10,0), (10, 3)):
+    # B300 FA4 training kernel, wrapped in opaque op for PyTorch 2.9
+    from nanorepro.flash_attention4 import flash_attn_func as _train_attn_func
+else:
+    _train_attn_func = _fa3.flash_attn_func
+
 def fa3_attn_func(q, k, v, causal, window_size):
     # q, k, v are [B,T,nh,hs] dims
-    return _fa3.flash_attn_func(q, k, v, causal=causal, window_size=window_size)
+    return _train_attn_func(q, k, v, causal=causal, window_size=window_size)
 
 def fa3_attn_with_kvcache(q, k_cache, v_cache, k, v, cache_seqlens, causal, window_size):
     # q, k, v are [B,T_new,nh,hs] dims, k_cache, v_cache are pre-allocated [B,T_max,nh,hs] dims

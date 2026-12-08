@@ -6,6 +6,8 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "Marcin Bogdanski" }]
 requires-python = ">=3.12"
+
+# flash-attn-4 for B200/B300 hosts, 4.0.0b42 latest at the time, cu13 to match rented host CUDA 13
 dependencies = [
   "ipykernel==7.1.0",
   "torch==2.9.1",
@@ -15,6 +17,7 @@ dependencies = [
   "rustbpe==0.1.0",
   "wandb==0.24.2",
   "kernels==0.11.7",
+  "flash-attn-4[cu13]==4.0.0b42; sys_platform == 'linux'",
   "tabulate==0.10.0",
   "pydot==4.0.1",
   "ipympl==0.10.0",
