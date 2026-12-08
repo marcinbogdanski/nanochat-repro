@@ -494,7 +494,7 @@ class GPTModel(nn.Module):
         return collectives
 
 
-    def setup_optimizer(self, embedding_lr, matrix_lr, unembedding_lr, scalar_lr, router_lr, smear_backout_lr, weight_decay, backward_overlap=False, muon_params_per_bucket=-1, enable_metrics=False):
+    def setup_optimizer(self, embedding_lr, matrix_lr, unembedding_lr, scalar_lr, router_lr, smear_backout_lr, weight_decay, init_lr_frac=1.0, backward_overlap=False, muon_params_per_bucket=-1, enable_metrics=False):
         """Prepare param groups and setup optimizers. Scale learning rates based on parameter counts"""
         ddp = torch.distributed.is_initialized() and torch.distributed.get_world_size() > 1
         world_size = torch.distributed.get_world_size() if ddp else 1
@@ -592,7 +592,8 @@ class GPTModel(nn.Module):
         # Set initial_lr in param groups for proper LR scaling
         for opt in [adamw_optimizer, muon_optimizer]:
                 for group in opt.param_groups:
-                    group["initial_lr"] = group["lr"]
+                    group["initial_lr"] = group["lr"] * init_lr_frac  # scale the initial learning rate by init_lr_frac for SFT
+                    group["lr"] = group["initial_lr"]
 
         return adamw_optimizer, muon_optimizer, backward_scheduler
 
